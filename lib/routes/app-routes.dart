@@ -6,7 +6,7 @@ import 'package:ecommerce_shopping_app/screens/resetPassward.dart';
 import 'package:ecommerce_shopping_app/screens/resetPasswardscreen.dart';
 import 'package:ecommerce_shopping_app/screens/signUp-screen.dart';
 import 'package:ecommerce_shopping_app/splashScreens/onBoardingScreen.dart';
-import 'package:ecommerce_shopping_app/splashScreens/spalshScreen3.dart';
+
 import 'package:ecommerce_shopping_app/splashScreens/splash1.dart';
 import 'package:ecommerce_shopping_app/splashScreens/splashScreen4.dart';
 import 'package:flutter/material.dart';
@@ -79,6 +79,8 @@ GoRoute(
         path: AppRoutes.adminPanel,
         builder: (context, state) => const AdminPanelScreen(),
       ),
+  //product details screen
+
       /* Un-comment and add your dashboard route when it's ready
       GoRoute(
         path: AppRoutes.dashboard,

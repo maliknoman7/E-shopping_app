@@ -3,17 +3,24 @@ import 'package:ecommerce_shopping_app/firebase_options.dart';
 import 'package:ecommerce_shopping_app/routes/app-routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:firebase_core/firebase_core.dart'; // 👈 1. Added this critical import
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 void main() async { // 👈 2. Added 'async' here so we can use await
   // Always include this line when working with asynchronous initializations (like Firebase)
   WidgetsFlutterBinding.ensureInitialized();
   
-  // 👈 3. Initialize Firebase before the widget tree boots up
+  // Initialize Firebase
   await Firebase.initializeApp(
-    // Optional: You can specify Firebase options here if you have a custom setup
     options: DefaultFirebaseOptions.currentPlatform,
-  ); 
+  );
+
+  // Enable Firestore offline persistence so products are cached locally.
+  // This means products load instantly from cache even without internet.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+  );
   
   runApp(
     // The ProviderScope houses your Riverpod state system globally
