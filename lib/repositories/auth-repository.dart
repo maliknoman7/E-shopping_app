@@ -15,6 +15,7 @@ class AuthRepository {
   Future<UserCredential> signUpWithMobile({
     required String mobileNumber,
     required String password,
+    required String role,
   }) async {
     // Convert mobile number to a mock email format so Firebase Auth accepts it easily
     final String mockEmail = "${mobileNumber.trim()}@fradelspies.com";
@@ -32,6 +33,7 @@ class AuthRepository {
       await _firestore.collection('users').doc(user.uid).set({
         'uid': user.uid,
         'mobileNumber': mobileNumber.trim(),
+        'role': role, // Store the user's role (e.g., "user" or "admin")
         'createdAt': FieldValue.serverTimestamp(),
         'hasCompletedOnboarding': true, // Tracks their onboarding status flag
       });

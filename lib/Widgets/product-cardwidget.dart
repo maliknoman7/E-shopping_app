@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ecommerce_shopping_app/screens/part3Screens/detailScreen.dart';
 import 'package:flutter/material.dart';
 
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 class ProductCard extends StatelessWidget {
   final String id;
   final String name;
+  final quantity;
   final double price;
   final String imageName; 
   final bool isNetworkImage; 
@@ -12,6 +14,7 @@ class ProductCard extends StatelessWidget {
   const ProductCard({
     Key? key,
     required this.id,
+    required this.quantity,
     required this.name,
     required this.price,
     required this.imageName,
@@ -27,9 +30,11 @@ class ProductCard extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => DetailsScreen(
+              productId: id,
               name: name,
               price: price,
               imageUrl: imageName,
+              quantity: quantity,
             ),
           ),
         );
@@ -56,12 +61,12 @@ class ProductCard extends StatelessWidget {
                 child: isNetworkImage
                     ? Image.network(
                         imageName,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fitHeight,
                         errorBuilder: (_, __, ___) => const Icon(Icons.broken_image),
                       )
                     : Image.asset(
                         imageName,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fitHeight,
                         errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported),
                       ),
               ),

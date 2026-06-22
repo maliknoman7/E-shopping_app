@@ -1,6 +1,8 @@
 import 'package:ecommerce_shopping_app/Views/cartModel.dart';
+import 'package:ecommerce_shopping_app/screens/checkoutScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({Key? key}) : super(key: key);
@@ -31,7 +33,7 @@ class CartScreen extends ConsumerWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(15),
-                      child: Image.network(item.imageUrl, width: 80, height: 80, fit: BoxFit.cover),
+                      child: Image.network(item.imageUrl, width: 90, height: 90, fit: BoxFit.fitHeight),
                     ),
                     const SizedBox(width: 15),
                     Expanded(
@@ -40,6 +42,7 @@ class CartScreen extends ConsumerWidget {
                         children: [
                           Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                           Text("\$${item.price.toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                          Text("quantity Item: ${item.quantity}", style: const TextStyle(color: Colors.grey,fontWeight: FontWeight.w500, fontSize: 16 )),
                           const SizedBox(height: 5),
                           Row(
                             children: [
@@ -51,7 +54,7 @@ class CartScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    IconButton(onPressed: () => cartNotifier.removeItem(item.id), icon: const Icon(Icons.delete, color: Colors.redAccent)),
+                    IconButton(onPressed: () => cartNotifier.removeItem(item.productId), icon: const Icon(Icons.delete, color: Colors.redAccent)),
                   ],
                 );
               },
@@ -73,7 +76,18 @@ class CartScreen extends ConsumerWidget {
                   height: 55,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
-                    onPressed: () {},
+                    // onPressed: ()=>context.push(extra: {'items': cartItems, 'total': cartNotifier.grandTotal}, '/checkout'),
+                    onPressed:(){
+                      final cartItems = ref.read(cartProvider);
+                      if (cartItems.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Your cart is empty!")));
+                        return;
+                      }
+                      context.push('/checkout', extra: {
+                        'items': cartItems,
+                        'total': cartNotifier.grandTotal
+                      }); 
+                    },
                     child: const Text("Checkout", style: TextStyle(fontSize: 18)),
                   ),
                 ),

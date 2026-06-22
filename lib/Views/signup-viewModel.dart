@@ -1,5 +1,6 @@
 // viewmodels/signup_viewmodel.dart
 import 'package:ecommerce_shopping_app/Views/auth-state.dart';
+import 'package:ecommerce_shopping_app/provider/searchProvider.dart';
 import 'package:ecommerce_shopping_app/repositories/auth-repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -21,6 +22,7 @@ class SignUpViewModel extends StateNotifier<AuthUiState> {
     required String mobileNumber,
     required String password,
     required String confirmPassword,
+    required String role,
   }) async {
     // Basic Input Validation Rules
     if (mobileNumber.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
@@ -43,6 +45,7 @@ class SignUpViewModel extends StateNotifier<AuthUiState> {
       await _authRepository.signUpWithMobile(
         mobileNumber: mobileNumber,
         password: password,
+        role: role,
       );
       // Success!
       state = AuthUiState(isSuccess: true);

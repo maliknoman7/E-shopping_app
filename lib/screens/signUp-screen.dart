@@ -172,6 +172,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                                           mobileNumber: _mobileController.text,
                                           password: _passwordController.text,
                                           confirmPassword: _confirmPasswordController.text,
+                                          role: "user", // Default role for new sign-ups
                                         );
                                   },
                             style: ElevatedButton.styleFrom(
